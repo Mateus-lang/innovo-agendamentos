@@ -1,0 +1,59 @@
+.card {
+  border: 1px solid #d7dce1;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+select,
+input[type='date'] {
+  border: 1px solid #000;
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+.btn {
+  padding: 0.1rem 1rem;
+  border: solid 1px #000;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+th,
+td {
+  border: 1px solid #d7dce1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.gap-05 > * + * {
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,129 @@
+.card {
+  border: 1px solid #d7dce1;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+select,
+input[type='date'] {
+  border: 1px solid #000;
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+.agendamento-layout {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: flex-start;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.75rem;
+  flex: 2;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.slot-hora {
+  font-weight: 600;
+}
+
+.slot-status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Fundo branco + contorno colorido (bate com o mockup); contraste AA mantido */
+.slot.livre {
+  background-color: #ffffff;
+  border-color: #34a853;
+  color: #1e7e34;
+}
+
+.slot.trancado {
+  background-color: #ffffff;
+  border-color: #f2994a;
+  color: #a15c00;
+}
+
+.slot.agendado {
+  background-color: #ffffff;
+  border-color: #eb5757;
+  color: #c62828;
+}
+
+.painel-selecionados {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d7dce1;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.lista-selecionados {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-selecionado {
+  border: 1px solid #000;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+}
+
+.btn {
+  padding: 0.1rem 1rem;
+  border: solid 1px #000;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+.btn-agendar {
+  margin-top: auto;
+  margin-left: 0;
+  align-self: stretch;
+  padding: 0.5rem 1rem;
+}
+
+.form-label {
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.gap-05 > * + * {
+  margin-top: 0.5rem;
+}

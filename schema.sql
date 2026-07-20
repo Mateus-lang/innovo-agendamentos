@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS agendas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL
+);
+
+INSERT INTO agendas (nome) VALUES ('Agenda 1'), ('Agenda 2');
+
+CREATE TABLE IF NOT EXISTS horarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  agenda_id INT NOT NULL,
+  data DATE NOT NULL,
+  hora TIME NOT NULL,
+  status ENUM('TRANCADO', 'AGENDADO') NOT NULL DEFAULT 'TRANCADO',
+  travado_em DATETIME NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_horarios_agenda FOREIGN KEY (agenda_id) REFERENCES agendas(id),
+  CONSTRAINT uq_agenda_data_hora UNIQUE (agenda_id, data, hora)
+);
+
+ALTER TABLE horarios ADD COLUMN confirmado_em DATETIME NULL;

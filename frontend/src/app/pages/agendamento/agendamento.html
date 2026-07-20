@@ -1,0 +1,55 @@
+<div class="container gap-05">
+  <h1>Agendamento de Horários</h1>
+  <p>Selecione uma agenda e uma data para visualizar os horários disponíveis.</p>
+
+  <div class="card">
+    <div class="filtros">
+      <label for="agenda">Agenda:</label>
+      <select id="agenda" #agendaSelect>
+        <option value="">Selecione uma Agenda</option>
+        @for (agenda of agendas(); track agenda.id) {
+          <option [value]="agenda.id">{{ agenda.nome }}</option>
+        }
+      </select>
+
+      <label for="dia">Dia:</label>
+      <input id="dia" type="date" #dataInput [attr.min]="hoje()" [value]="hoje()" />
+
+      <button class="btn btn-primary" (click)="buscarGrade(agendaSelect.value, dataInput.value)">Buscar</button>
+    </div>
+
+    <div class="agendamento-layout">
+      <div class="grade">
+        @for (slot of grade(); track slot.hora) {
+          <div
+            class="slot"
+            [class.livre]="slot.status === 'LIVRE'"
+            [class.trancado]="slot.status === 'TRANCADO'"
+            [class.agendado]="slot.status === 'AGENDADO'"
+            (click)="selecionarHorario(slot)"
+          >
+            <span class="slot-hora">{{ slot.hora }}</span>
+            <span class="slot-status">{{ slot.status }}</span>
+          </div>
+        }
+      </div>
+
+      <aside class="painel-selecionados">
+        <h3 class="form-label">Horários Selecionados</h3>
+        <ul class="lista-selecionados">
+          @for (item of horariosSelecionados(); track item.id) {
+            <li class="item-selecionado">Agenda {{ agendaSelecionada }} - {{ item.hora }}</li>
+          }
+        </ul>
+
+        <button
+          class="btn btn-primary btn-agendar"
+          (click)="confirmarAgendamentos()"
+          [disabled]="horariosSelecionados().length === 0"
+        >
+          Agendar
+        </button>
+      </aside>
+    </div>
+  </div>
+</div>

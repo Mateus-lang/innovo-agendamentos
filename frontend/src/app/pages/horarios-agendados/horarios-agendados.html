@@ -1,0 +1,53 @@
+<div class="container gap-05">
+  <h1>Horários Agendados</h1>
+  <p>Selecione uma agenda para visualizar os horários agendados.</p>
+
+  <div class="card">
+    <div class="filtros">
+      <label for="agenda">Agenda:</label>
+      <select id="agenda" #agendaSelect>
+        <option value="">Selecione uma Agenda</option>
+        @for (agenda of agendas(); track agenda.id) {
+          <option [value]="agenda.id">{{ agenda.nome }}</option>
+        }
+      </select>
+
+      <label for="dia">Dia:</label>
+      <input id="dia" type="date" #dataInput [attr.min]="hoje()" [value]="hoje()" />
+
+      <button class="btn" (click)="buscar(agendaSelect.value, dataInput.value)">Buscar</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID Agendamento</th>
+          <th>Nome da Agenda</th>
+          <th>Data do Agendamento</th>
+          <th>Horário do Agendamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (horario of horarios(); track horario.id) {
+          <tr>
+            <td>{{ horario.id }}</td>
+            <td>{{ horario.agenda.nome }}</td>
+            <td>{{ horario.data }}</td>
+            <!-- hora vem como HH:MM:SS da API; exibimos só HH:MM -->
+            <td>{{ horario.hora.slice(0, 5) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (horarios().length === 0) {
+      <p>Nenhum horário agendado encontrado.</p>
+    }
+
+    <div class="paginacao">
+      <button class="btn" (click)="irParaPaginaAnterior()" [disabled]="paginaAtual() <= 1">Anterior</button>
+      <span>{{ paginaAtual() }}/{{ totalPaginas() }}</span>
+      <button class="btn" (click)="irParaProximaPagina()" [disabled]="paginaAtual() >= totalPaginas()">Próxima</button>
+    </div>
+  </div>
+</div>
